@@ -1,0 +1,12 @@
+.git
+.gitattributes
+__pycache__
+*.pyc
+.DS_Store
+.env
+Dockerfile*
+docker-compose*
+Makefile
+ocr_gateway.postman_collection.json
+docs/
+README.md

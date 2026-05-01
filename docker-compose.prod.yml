@@ -1,0 +1,17 @@
+# Production overrides for the OCR Gateway.
+# Merges with docker-compose.yml — only the differences are listed here.
+#
+# Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up
+#
+# Set the image variable before running (example):
+#   export OCR_GATEWAY_IMAGE=your-registry/ocr-gateway:latest
+services:
+  ocr-service:
+    image: ${OCR_GATEWAY_IMAGE:-ocr-service:latest}
+    environment:
+      - ENABLE_SWAGGER=false
+    command: uvicorn main:app --host 0.0.0.0 --port 8001 --workers 1
+
+volumes:
+  ocr_paddle_cache:

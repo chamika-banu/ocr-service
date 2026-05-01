@@ -1,0 +1,73 @@
+{
+  "info": {
+    "name": "OCR Gateway Service",
+    "description": "Postman collection for the Tiered OCR Gateway (:8001).\n\nMain production entry point for ID verification.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET /health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST /verify/id",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"session_id\": \"test-session\",\n  \"id_image_url\": \"https://example.com/id.jpg\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/verify/id",
+          "host": ["{{base_url}}"],
+          "path": ["verify", "id"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST /debug/compare",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"session_id\": \"debug-session\",\n  \"id_image_url\": \"https://example.com/id.jpg\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/debug/compare",
+          "host": ["{{base_url}}"],
+          "path": ["debug", "compare"]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8001",
+      "type": "string"
+    }
+  ]
+}
